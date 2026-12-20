@@ -19,5 +19,11 @@ fn main() {
     assert(messaging_offset::commit_offset(st, 15, true).ok);
     let r2 = messaging_offset::commit_offset(st, 20, true);
     assert(r2.ok && r2.committed == 20 && r2.lag == 0);
+    // diagnostic coverage
+    assert(messaging_offset::offset_diagnostic(0) == "ok");
+    assert(messaging_offset::offset_diagnostic(1) == "ack_failed_offset_not_advanced");
+    assert(messaging_offset::offset_diagnostic(2) == "offset_regression_or_past_high_watermark");
+    assert(messaging_offset::offset_diagnostic(99) == "unknown_offset_error");
+    assert(messaging_offset::offset_diagnostic(-1) == "unknown_offset_error");
     print("E2E OK");
 }
