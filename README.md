@@ -1,6 +1,6 @@
 # k-messaging-offset
 
-K0578 · 消费位点存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0578 · 消费位点存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 消费位点持久化存储：强制单调提交与高水位上界，确认失败时绝不静默推进位点。
 
@@ -11,7 +11,7 @@ K0578 · 消费位点存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_offset;`：
 
 ```sh
-k add kense-labs/k-messaging-offset --version "^0.1.0"
+k add kense-labs/k-messaging-offset --version "^0.1.1"
 k lock
 k audit
 ```
