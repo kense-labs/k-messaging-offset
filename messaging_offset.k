@@ -1,6 +1,6 @@
 namespace messaging_offset;
 import std;
-import .internal.core;
+import .internal.messaging_offset_core;
 
 struct OffsetStore {
     committed:      i64 = 0,
@@ -30,7 +30,7 @@ fn commit_offset(st: OffsetStore&, target_offset: i64, ack_ok: bool) -> CommitRe
     if !ack_ok {
         return CommitResult { ok: false, rc: 1, committed: st.committed, lag: st.high_watermark - st.committed };
     }
-    if !core::in_bounds(target_offset, st.committed, st.high_watermark) {
+    if !messaging_offset_core::in_bounds(target_offset, st.committed, st.high_watermark) {
         return CommitResult { ok: false, rc: 2, committed: st.committed, lag: st.high_watermark - st.committed };
     }
     st.committed = target_offset;

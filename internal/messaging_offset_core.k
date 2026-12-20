@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_offset_core;
 import std;
 
 fn in_bounds(target: i64, cur: i64, hw: i64) -> bool {
