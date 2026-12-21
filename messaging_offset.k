@@ -15,18 +15,18 @@ struct CommitResult {
     lag:       i64  = 0,
 }
 
-fn new_store(committed: i64, high_watermark: i64) -> OffsetStore {
+inline fn new_store(committed: i64, high_watermark: i64) -> OffsetStore {
     return OffsetStore { committed: committed, high_watermark: high_watermark, commits: 0 };
 }
 
-fn offset_diagnostic(rc: i64) -> const u8[:] {
+inline fn offset_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "ack_failed_offset_not_advanced"; }
     if rc == 2 { return "offset_regression_or_past_high_watermark"; }
     return "unknown_offset_error";
 }
 
-fn commit_offset(st: OffsetStore&, target_offset: i64, ack_ok: bool) -> CommitResult {
+inline fn commit_offset(st: OffsetStore&, target_offset: i64, ack_ok: bool) -> CommitResult {
     if !ack_ok {
         return CommitResult { ok: false, rc: 1, committed: st.committed, lag: st.high_watermark - st.committed };
     }
